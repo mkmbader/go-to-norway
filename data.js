@@ -107,7 +107,7 @@ const HUT_ALSO = {Goldahytta:['tbt']};
 // Plans: routes, colour strip, itinerary rows [days, title, note, sleep, type]
 // type: t=travel, h=hut hike, x=tent hike, r=rest
 const PLANS = [
- {id:'b1',code:'Option B',name:'Ridgeway',sub:'Your favourite: short–long–short with a Troms finale. Huts in the south, tent in the north.',fav:true,
+ {id:'b1',code:'Ridgeway (B)',name:'Jotunheimen · Lofoten · Troms',sub:'Your favourite: short–long–short with a Troms finale. Huts in the south, tent in the north.',fav:true,
   routes:['omv','lof','dro','tre'],
   it:[
   ['1','Arrive in Oslo','Buy DNT membership and key. Leave camp gear in luggage storage or post it to Bodø.','Oslo','t'],
@@ -129,7 +129,7 @@ const PLANS = [
   ['31','Buffer / day hike','Spare day for weather, or explore around Goldajávri.','Goldahytta','r'],
   ['32','Treriksrøysa → Kilpisjärvi','Three-country cairn, then walk or take the boat to Finland.','Kilpisjärvi','x'],
   ['33–34','Kilpisjärvi → Tromsø','Recover; fly home from Tromsø.','Tromsø','t']]},
- {id:'b2',code:'Option B+',name:'Homestead',sub:'Historic huts and valleys on the way north, then Lofoten and the Troms finale.',
+ {id:'b2',code:'Homestead (B+)',name:'Trollheimen · Lofoten · Troms',sub:'Historic huts and valleys on the way north, then Lofoten and the Troms finale.',
   routes:['tri','inn','lof','dro','tre'],
   it:[
   ['1','Oslo → train to Oppdal','Buy DNT key; walk or taxi in to the first hut.','Gjevilvasshytta','t'],
@@ -148,7 +148,7 @@ const PLANS = [
   ['30','Narvik → Signaldalen','','Tent','t'],
   ['31–34','Treriksrøysa via Gappo & Golda','Rognli → Gappohytta → Goldahytta → cairn → Kilpisjärvi, with a buffer day.','Huts / tent','x'],
   ['35–36','Kilpisjärvi → Tromsø','Fly home.','Tromsø','t']]},
- {id:'b3',code:'Option B · fjord',name:'Fjordfall',sub:'Start from plateau to fjord, then the same northern half. The shortest plan.',
+ {id:'b3',code:'Fjordfall (B · Fjord)',name:'Aurlandsdalen · Lofoten · Troms',sub:'Start from plateau to fjord, then the same northern half. The shortest plan.',
   routes:['aur','lof','dro','tre'],
   it:[
   ['1','Oslo → train to Finse','Bergen railway onto the high plateau.','Finse','t'],
@@ -163,7 +163,7 @@ const PLANS = [
   ['26–27','Narvik → Signaldalen','','Narvik / tent','t'],
   ['28–31','Treriksrøysa via Gappo & Golda','With a buffer day.','Huts / tent','x'],
   ['32–33','Kilpisjärvi → Tromsø','Fly home.','Tromsø','t']]},
- {id:'b4',code:'Option B · wild',name:'Saltwind',sub:'Fjords and alpine peaks with a tent throughout; no bus to Finland at the end.',
+ {id:'b4',code:'Saltwind (B · Wild)',name:'Hjørundfjord · Lofoten · Narvik',sub:'Fjords and alpine peaks with a tent throughout; no bus to Finland at the end.',
   routes:['hjo','lof','dro','nar'],
   it:[
   ['1','Fly to Ålesund','Buy gas; bus toward the trailhead.','Ålesund','t'],
@@ -177,7 +177,7 @@ const PLANS = [
   ['27','Bus to Narvik','','Narvik','t'],
   ['28–32','Mountains of Narvik loop','From Katterat station around Storsteinsfjellet.','Huts / tent','x'],
   ['33','Narvik → home','Fly from Evenes or Narvik.','—','t']]},
- {id:'a',code:'Option A',name:'Frontier',sub:'Two long hikes with a rest week between, all in the north. The most demanding plan.',
+ {id:'a',code:'Frontier (A)',name:'Lofoten + full Troms Border Trail',sub:'Two long hikes with a rest week between, all in the north. The most demanding plan.',
   routes:['lof','dro','tbt'],
   it:[
   ['1–2','Fly to Bodø, ferry to Moskenes','','Å / Sørvågen','t'],
