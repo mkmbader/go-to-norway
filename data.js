@@ -108,6 +108,7 @@ const HUT_ALSO = {Goldahytta:['tbt']};
 // type: t=travel, h=hut hike, x=tent hike, r=rest
 const PLANS = [
  {id:'b1',code:'Ridgeway (B)',name:'Jotunheimen · Lofoten · Troms',sub:'Your favourite: short–long–short with a Troms finale. Huts in the south, tent in the north.',fav:true,
+  arrival:{text:'Arrive internationally in Oslo and take the summer Valdresekspressen to Gjendesheim. To avoid the planned domestic flight from Øvre Årdal to Bodø, plan a long bus-and-train transfer north and allow an overnight; then take the Bodø–Moskenes ferry.',links:[['Valdresekspressen','https://www.nor-way.no/en/routes/valdresekspressen'],['Skyss journey planner','https://reise.skyss.no/en'],['Entur trip planner','https://entur.no/'],['Nordland Line','https://www.sj.no/en/strekning/nordlandsbanen-2/'],['Bodø–Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782']]},
   routes:['omv','lof','dro','tre'],
   it:[
   ['1','Arrive in Oslo','Buy DNT membership and key. Leave camp gear in luggage storage or post it to Bodø.','Oslo','t'],
@@ -130,6 +131,7 @@ const PLANS = [
   ['32','Treriksrøysa → Kilpisjärvi','Three-country cairn, then walk or take the boat to Finland.','Kilpisjärvi','x'],
   ['33–34','Kilpisjärvi → Tromsø','Recover; fly home from Tromsø.','Tromsø','t']]},
  {id:'b2',code:'Homestead (B+)',name:'Trollheimen · Lofoten · Troms',sub:'Historic huts and valleys on the way north, then Lofoten and the Troms finale.',
+  arrival:{text:'If you can fly internationally into Trondheim, that is closest to the start; otherwise arrive in Oslo and take the Dovre train to Oppdal. Seasonal AtB route 580 reaches Gjevilvasshytta, with a pre-booked local transfer as backup. This plan already continues north from Trondheim by the Nordland Line, so keep that rail leg instead of flying.',links:[['SJ Dovre Line','https://www.sj.no/en/oslo-and-trondheim/'],['AtB Oppdal timetables','https://www.atb.no/en/timetables/trondelag-south/oppdal/'],['FRAM journey planner (Nerdal exit)','https://frammr.no/reise/reiseplanlegger/'],['SJ Nordland Line','https://www.sj.no/en/strekning/nordlandsbanen-2/'],['Bodø–Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782']]},
   routes:['tri','inn','lof','dro','tre'],
   it:[
   ['1','Oslo → train to Oppdal','Buy DNT key; walk or taxi in to the first hut.','Gjevilvasshytta','t'],
@@ -149,6 +151,7 @@ const PLANS = [
   ['31–34','Treriksrøysa via Gappo & Golda','Rognli → Gappohytta → Goldahytta → cairn → Kilpisjärvi, with a buffer day.','Huts / tent','x'],
   ['35–36','Kilpisjärvi → Tromsø','Fly home.','Tromsø','t']]},
  {id:'b3',code:'Fjordfall (B · Fjord)',name:'Aurlandsdalen · Lofoten · Troms',sub:'Start from plateau to fjord, then the same northern half. The shortest plan.',
+  arrival:{text:'Bergen is the most convenient international arrival if your flights work: Finse is on the Bergen Line, and the itinerary returns to Bergen after the hike. Oslo is also reachable by the same train line. Replace the planned Bergen–Bodø flight with a long rail journey via Oslo and Trondheim, or a booked coastal voyage from Bergen to Bodø; either adds substantial travel time. Continue to Moskenes by ferry.',links:[['Vy: Finse trains','https://www.vy.no/en/train/finse'],['DNT Aurlandsdalen bus information','https://www.dnt.no/hytter/betjente/aurlandsdalen-turisthytte/busstider/'],['Hurtigruten port-to-port','https://www.hurtigruten.com/en/port-to-port'],['SJ Dovre Line','https://www.sj.no/en/oslo-and-trondheim/'],['SJ Nordland Line','https://www.sj.no/en/strekning/nordlandsbanen-2/'],['Bodø–Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782']]},
   routes:['aur','lof','dro','tre'],
   it:[
   ['1','Oslo → train to Finse','Bergen railway onto the high plateau.','Finse','t'],
@@ -164,6 +167,7 @@ const PLANS = [
   ['28–31','Treriksrøysa via Gappo & Golda','With a buffer day.','Huts / tent','x'],
   ['32–33','Kilpisjärvi → Tromsø','Fly home.','Tromsø','t']]},
  {id:'b4',code:'Saltwind (B · Wild)',name:'Hjørundfjord · Lofoten · Narvik',sub:'Fjords and alpine peaks with a tent throughout; no bus to Finland at the end.',
+  arrival:{text:'Ålesund is the actual gateway for this hike. Arrive internationally in Oslo or Bergen, then plan the rail-and-bus connection to Ålesund; check Entur for your dates. Replace the planned Ålesund–Bodø flight with a coastal sailing to Bodø or a bus/train journey via Trondheim. Both take much longer, so add a travel day or more before catching the Moskenes ferry.',links:[['Entur trip planner','https://entur.no/'],['FRAM journey planner','https://frammr.no/reise/reiseplanlegger/'],['Hurtigruten port-to-port','https://www.hurtigruten.com/en/port-to-port'],['Havila sailing schedule','https://www.havilavoyages.com/en/sailing-schedule'],['SJ Nordland Line','https://www.sj.no/en/strekning/nordlandsbanen-2/'],['Bodø–Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782']]},
   routes:['hjo','lof','dro','nar'],
   it:[
   ['1','Fly to Ålesund','Buy gas; bus toward the trailhead.','Ålesund','t'],
@@ -178,6 +182,7 @@ const PLANS = [
   ['28–32','Mountains of Narvik loop','From Katterat station around Storsteinsfjellet.','Huts / tent','x'],
   ['33','Narvik → home','Fly from Evenes or Narvik.','—','t']]},
  {id:'a',code:'Frontier (A)',name:'Lofoten + full Troms Border Trail',sub:'Two long hikes with a rest week between, all in the north. The most demanding plan.',
+  arrival:{text:'For a flight-free domestic approach, arrive internationally in Oslo, take the Dovre Line to Trondheim, then the Nordland Line to Bodø; expect a long rail journey and check whether you need to overnight in Trondheim. Take the Bodø–Moskenes ferry. After Kilpisjärvi, use the summer bus to Tromsø; for the trip home, look for an international departure from Tromsø or continue overland via Narvik and Sweden rather than taking a domestic flight.',links:[['SJ Dovre Line','https://www.sj.no/en/oslo-and-trondheim/'],['SJ Nordland Line','https://www.sj.no/en/strekning/nordlandsbanen-2/'],['Bodø–Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782'],['Summer bus via Kilpisjärvi','https://bestarctic.com/the-arctic-route/arctic-summer-routes-explore-the-arctic/bus-between-tromso-and-rovaniemi-summer/'],['Ofotbanen and Narvik trains','https://www.visitnarvik.com/en/plan-your-trip/travel-around-narvik/train']]},
   routes:['lof','dro','tbt'],
   it:[
   ['1–2','Fly to Bodø, ferry to Moskenes','','Å / Sørvågen','t'],

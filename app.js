@@ -161,6 +161,7 @@ function renderItin(){
   const seg={};p.it.forEach(r=>seg[r[4]]=(seg[r[4]]||0)+span(r[0]));
   el.innerHTML=`<div class="ithead"><div><h2>${esc(p.code)}: ${esc(p.name)}</h2><p class="lead">${esc(p.sub)} Draft itinerary; huts in the last column link to ut.no.</p></div>
   <div class="facts"><span>${tot} days</span>${Object.entries(TYPE).map(([k,v])=>seg[k]?`<span><i class="pill" style="background:${v[1]}"></i>${v[0]}: ${seg[k]}</span>`:'').join('')}</div></div>
+  <section class="arrival"><h3>Arriving from abroad without domestic flights</h3><p>${esc(p.arrival.text)}</p><div class="arrival-links">${p.arrival.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></section>
   <div class="bar" aria-hidden="true">${p.it.map(r=>`<span style="flex:${span(r[0])};background:${TYPE[r[4]][1]}" title="${esc(r[1])}"></span>`).join('')}</div>
   <table class="stack"><thead><tr><th>Day</th><th>Plan</th><th>Type</th><th>Sleep</th></tr></thead><tbody>
   ${p.it.map(r=>`<tr><td class="d">${esc(r[0])}</td><td class="t"><b>${esc(r[1])}</b>${r[2]?`<span>${esc(r[2])}</span>`:''}${itineraryLinks(r)}</td><td class="s"><i class="pill" style="background:${TYPE[r[4]][1]}"></i>${TYPE[r[4]][0]}</td><td class="s">${sleepCell(r[3])}</td></tr>`).join('')}

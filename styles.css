@@ -80,6 +80,11 @@ button:focus-visible,.item:focus-visible{outline:3px solid var(--red);outline-of
 .ithead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .facts span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.arrival{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;background:var(--card)}
+.arrival h3{font-size:17px}
+.arrival p{margin:5px 0 0;color:var(--mute);font-size:14px}
+.arrival-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13px}
+.arrival-links a{color:var(--red);font-weight:600}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 14px}
 .bar span{height:100%}
 .sources{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;font-size:13px}
