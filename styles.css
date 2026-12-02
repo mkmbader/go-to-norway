@@ -75,6 +75,8 @@ button:focus-visible,.item:focus-visible{outline:3px solid var(--red);outline-of
 .travel p{margin:5px 0}
 .travel a{color:var(--red);font-weight:600}
 .travel-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.route-sources{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.route-sources h4{font:700 14px Barlow,sans-serif;margin:0}
 .warn{color:var(--red)}
 .note{font-size:13px;color:var(--mute);margin:10px 4px 0}
 .ithead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
@@ -95,6 +97,9 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.d{font:700 19px "Barlow Condensed";white-space:nowrap;width:92px}
 td.t b{display:block;font-weight:600}
 td.t span{color:var(--mute);font-size:14px}
+.hike-kicker{display:block;color:var(--red);font:700 12px Barlow,sans-serif}
+.hike-jump{display:block;padding:0;border:0;background:none;color:var(--ink);font:600 16px Barlow,sans-serif;text-align:left;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;cursor:pointer}
+.hike-jump:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 td.s{white-space:nowrap;font-size:14px}
 tr.ph td{background:var(--card)}
 .pill{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}

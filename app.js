@@ -82,8 +82,8 @@ function applyDim(){
   svg.querySelectorAll('.rg').forEach(g=>{g.classList.toggle('off',any&&!active.has(g.dataset.g));g.classList.toggle('hl',g.dataset.g===route)});
   svg.querySelectorAll('.hut').forEach(c=>{const r=c.dataset.r,n=HUTS[+c.dataset.h][0];const on=active.has(r)||(HUT_ALSO[n]||[]).some(x=>active.has(x));c.classList.toggle('off',any&&!on)});
 }
-function selectRoute(id){
-  route=route===id?null:id;applyDim();
+function selectRoute(id,forceOpen=false){
+  route=forceOpen?id:(route===id?null:id);applyDim();
   document.querySelectorAll('.item').forEach(i=>i.classList.toggle('on',i.dataset.id===route));
   document.querySelectorAll('.detail').forEach(d=>d.hidden=d.dataset.id!==route);
   if(route){const pts=RM[route].pts;fitPts(pts,.25)}
@@ -99,6 +99,7 @@ function renderSide(){
     const off=active.size&&!active.has(r.id)?' off':'';
     sh+=`<div class="item${off}" tabindex="0" role="button" data-id="${r.id}"><span class="sw" style="background:${r.col}"></span><div><h3>${esc(r.name)}</h3><small>${esc(r.days)} · ${esc(r.km)}</small></div><span class="tag${r.tent?' t':''}">${r.tent?'tent':'huts'}</span></div>
     <div class="detail" data-id="${r.id}" hidden><div>${esc(r.blurb)}</div><ul>${r.info.map(i=>`<li${/damaged|warn/i.test(i)?' class="warn"':''}>${esc(i)}</li>`).join('')}</ul>
+    <div class="route-sources"><h4>Route guides & sources</h4><div class="travel-links">${r.sources.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></div>
     <div class="travel"><h4>Car-free connections</h4><p><b>To the trail:</b> ${esc(r.travel.start)}</p><p><b>Between stages:</b> ${esc(r.travel.stages)}</p><p><b>From the finish:</b> ${esc(r.travel.finish)}</p><div class="travel-links">${r.travel.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></div></div>`;
   }
   const side=document.getElementById('side');side.innerHTML=sh;
@@ -110,6 +111,10 @@ function sleepCell(s){
   const i=hutIdx(s);
   if(i>=0&&HUTS[i][4])return `<a href="${UT(HUTS[i][4])}" target="_blank" rel="noopener">${esc(s)}</a>`;
   return s==='Tent'?`<span class="k-tent">Tent</span>`:esc(s);
+}
+function itineraryTitle(row){
+  if(row[5]&&row[6])return `<span class="hike-kicker">HIKE START · ${esc(RM[row[5]].name)}</span><button type="button" class="hike-jump" data-route="${esc(row[5])}" aria-label="Open ${esc(RM[row[5]].name)} route details">${esc(row[1])} · Route details</button>`;
+  return `<b>${esc(row[1])}</b>`;
 }
 function itineraryLinks(row){
   if(row[4]!=='t')return '';
@@ -164,9 +169,14 @@ function renderItin(){
   <section class="arrival"><h3>Arriving from abroad without domestic flights</h3><p>${esc(p.arrival.text)}</p><div class="arrival-links">${p.arrival.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></section>
   <div class="bar" aria-hidden="true">${p.it.map(r=>`<span style="flex:${span(r[0])};background:${TYPE[r[4]][1]}" title="${esc(r[1])}"></span>`).join('')}</div>
   <table class="stack"><thead><tr><th>Day</th><th>Plan</th><th>Type</th><th>Sleep</th></tr></thead><tbody>
-  ${p.it.map(r=>`<tr><td class="d">${esc(r[0])}</td><td class="t"><b>${esc(r[1])}</b>${r[2]?`<span>${esc(r[2])}</span>`:''}${itineraryLinks(r)}</td><td class="s"><i class="pill" style="background:${TYPE[r[4]][1]}"></i>${TYPE[r[4]][0]}</td><td class="s">${sleepCell(r[3])}</td></tr>`).join('')}
+  ${p.it.map(r=>`<tr><td class="d">${esc(r[0])}</td><td class="t">${itineraryTitle(r)}${r[2]?`<span>${esc(r[2])}</span>`:''}${itineraryLinks(r)}</td><td class="s"><i class="pill" style="background:${TYPE[r[4]][1]}"></i>${TYPE[r[4]][0]}</td><td class="s">${sleepCell(r[3])}</td></tr>`).join('')}
   </tbody></table>
   <p class="note">With all of July and August you have spare days: use them as weather buffers, a second rest stop (Senja is on the way to Troms), or a slower Lofoten.</p>`;
+  el.querySelectorAll('.hike-jump').forEach(button=>button.onclick=()=>{
+    selectRoute(button.dataset.route,true);
+    const item=[...document.querySelectorAll('.item')].find(item=>item.dataset.id===button.dataset.route);
+    if(item){item.scrollIntoView({behavior:'smooth',block:'center'});item.focus({preventScroll:true})}
+  });
 }
 function renderHuts(){
   const list=HUTS.map((u,i)=>[u,i]).filter(([u])=>!plan||active.has(u[3])||(HUT_ALSO[u[0]]||[]).some(x=>active.has(x)));
