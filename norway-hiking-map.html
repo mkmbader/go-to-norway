@@ -79,6 +79,11 @@ button:focus-visible,.item:focus-visible{outline:3px solid var(--red);outline-of
 .tag.t{background:#d52b1e22;color:var(--red)}
 .detail{margin:2px 0 8px;padding:12px;border-radius:10px;background:var(--bg);font-size:15px}
 .detail ul{margin:6px 0 0;padding-left:18px}
+.travel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.travel h4{font:700 15px Barlow,sans-serif;margin:0 0 6px}
+.travel p{margin:5px 0}
+.travel a{color:var(--red);font-weight:600}
+.travel-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
 .warn{color:var(--red)}
 .note{font-size:13px;color:var(--mute);margin:10px 4px 0}
 .ithead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
@@ -86,6 +91,8 @@ button:focus-visible,.item:focus-visible{outline:3px solid var(--red);outline-of
 .facts span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;white-space:nowrap}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 14px}
 .bar span{height:100%}
+.sources{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;font-size:13px}
+.sources a{color:var(--red);font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font:600 13px Barlow;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -140,7 +147,7 @@ footer{color:var(--mute);font-size:13px}
   <div class="huts" id="huts"></div>
 </section>
 
-<footer class="band wrap">Route lines are hand-drawn sketches through the main huts and villages, not the real trails, so don't navigate by them. Day plans are drafts: check hut seasons, boat and bus timetables, and book staffed huts early. Hut links open ut.no, DNT's hut and route guide. Coastlines: Natural Earth.</footer>
+<footer class="band wrap">Route lines are hand-drawn sketches through the main huts and villages, not the real trails, so don't navigate by them. Day plans are drafts: check hut seasons, boat and bus timetables, and book staffed huts early. Transit links go to operators; services and 2027 timetables may change, and remote trailheads can require a pre-booked local transfer. Hut links open ut.no, DNT's hut and route guide. Coastlines: Natural Earth.</footer>
 
 <script>
 {
@@ -153,48 +160,59 @@ const R = [
  {id:'tri',g:'South: hut hikes',name:'Trollheimen Triangle',days:'3–4 days',km:'~59 km',tent:false,col:'#2e8b57',
   blurb:'Three historic staffed huts in a loop: birch woods and summer-farm valleys, then high ridges.',
   pts:[[62.6985,9.4204],[62.780,9.470],[62.8625,9.5092],[62.840,9.380],[62.810,9.240],[62.750,9.320],[62.6985,9.4204]],
-  info:['Gjevilvasshytta → Jøldalshytta (21 km) → Trollheimshytta (16–20 km) → back','Middle day: Svartådalen valley, Geithetta ridge, or the three summits of Trollhetta','Start from Oppdal on the Oslo–Trondheim railway']},
+  info:['Gjevilvasshytta → Jøldalshytta (21 km) → Trollheimshytta (16–20 km) → back','Middle day: Svartådalen valley, Geithetta ridge, or the three summits of Trollhetta','Start from Oppdal on the Oslo–Trondheim railway'],
+  travel:{start:'Take the train to Oppdal. AtB route 580 runs from Oppdal to Gjevilvasshytta on selected seasonal departures; check the date-specific timetable. If it does not fit, arrange a local taxi or minibus.',stages:'This is a continuous hut-to-hut loop. Walk between Gjevilvasshytta, Jøldalshytta and Trollheimshytta; there is no scheduled stage-transfer bus.',finish:'Return to Oppdal from Gjevilvasshytta on route 580 when it is operating, then take the train onward. Do not assume a same-day bus connection without checking its timetable.',links:[['AtB Oppdal timetables (route 580)','https://www.atb.no/en/timetables/trondelag-south/oppdal/'],['SJ train schedules','https://www.sj.no/en/train-schedules/']] }},
  {id:'inn',g:'South: hut hikes',name:'Trollheimen → Innerdalen',days:'2–3 days',km:'~35 km',tent:false,col:'#6aa83f',
   blurb:'Extends the Triangle west to Innerdalen, often called Norway\'s most beautiful valley.',
   pts:[[62.810,9.240],[62.775,9.040],[62.780,8.870],[62.745,8.820],[62.722,8.815],[62.716,8.795],[62.700,8.720]],
-  info:['Trollheimshytta → Bårdsgarden → Kårvatn → over Bjøråskardet → Innerdalen → out to Nerdal','Renndølsetra open about mid-June to 20 August']},
+  info:['Trollheimshytta → Bårdsgarden → Kårvatn → over Bjøråskardet → Innerdalen → out to Nerdal','Renndølsetra open about mid-June to 20 August'],
+  travel:{start:'Reach Trollheimshytta on foot from the Triangle, or travel to Oppdal and use the seasonal route 580 to Gjevilvasshytta before hiking in. There is no road or bus to the remote huts.',stages:'Walk every leg between Trollheimshytta, Bårdsgarden, Kårvatn and Innerdalen; these are trail stages, not public-transport links.',finish:'The route exits at Nerdal. I could not confirm a scheduled bus from the parking area, so pre-book a taxi to a bus hub such as Sunndalsøra or Oppdal. Confirm the pickup location and return departure before starting.',links:[['AtB Oppdal routes','https://www.atb.no/en/timetables/trondelag-south/oppdal/'],['Renndølsetra access FAQ','https://en.innerdalen.com/ofte-stilte-sporsmal'],['FRAM journey planner','https://frammr.no/reise/reiseplanlegger/']] }},
  {id:'omv',g:'South: hut hikes',name:'Omveien: Jotunheimen finale',days:'5–6 days',km:'~85 km',tent:false,col:'#7a4fb5',
   blurb:'Big peaks: along Gjende lake, through the heart of Jotunheimen, down past Vettisfossen toward the Sognefjord.',
   pts:[[61.494,8.810],[61.500,8.555],[61.465,8.355],[61.427,8.135],[61.465,7.900],[61.3835,7.9634],[61.365,7.955],[61.310,7.805]],
-  info:['Gjendesheim → Memurubu → Gjendebu → Olavsbu → Skogadalsbøen → Vettismorki → Vetti → Øvre Årdal','Mix of staffed and self-service huts; Olavsbu and Vettismorki need the DNT key','The dotted line shows the rest of Omveien, from Lillehammer']},
+  info:['Gjendesheim → Memurubu → Gjendebu → Olavsbu → Skogadalsbøen → Vettismorki → Vetti → Øvre Årdal','Mix of staffed and self-service huts; Olavsbu and Vettismorki need the DNT key','The dotted line shows the rest of Omveien, from Lillehammer'],
+  travel:{start:'The seasonal Valdresekspressen (NW150) runs from Oslo and extends to Gjendesheim in summer. Book the bus and check the operating dates before fixing your start day.',stages:'Walk between huts. The Gjende boat can replace or shorten the Gjendesheim–Memurubu–Gjendebu legs, but it is a separate seasonal service and should be booked ahead; it is not a connection for the later mountain huts.',finish:'Walk out through Utladalen toward Hjelle. Seasonal bus 839 serves the Hjelle–Øvre Årdal corridor, with limited departures; check that it runs on your finish date before relying on it. From Øvre Årdal, Skyss route 830 connects toward Sogndal.',links:[['Valdresekspressen NW150','https://www.nor-way.no/en/routes/line-nw150/'],['Gjende boat','https://www.gjende.no/en/'],['Årdal summer mountain bus','https://www.visitardal.no/transportation/the-mountain-bus-summer-route'],['Skyss journey planner','https://reise.skyss.no/en']] }},
  {id:'omvf',ref:true,parent:'omv',col:'#7a4fb5',pts:[[61.115,10.466],[61.200,10.200],[61.290,9.950],[61.360,9.630],[61.440,9.200],[61.494,8.810]]},
  {id:'aur',g:'South: hut hikes',name:'Aurlandsdalen',days:'3 days',km:'~50 km',tent:false,col:'#b0712a',
   blurb:'From the Finse plateau through a canyon down to the Aurlandsfjord.',
   pts:[[60.602,7.505],[60.655,7.360],[60.765,7.445],[60.810,7.500],[60.845,7.420],[60.875,7.337]],
-  info:['Finse (Bergen railway) → Geiterygghytta → Aurlandsdalen Turisthytte (Østerbø) → Vassbygdi','Avoid the canyon during and after heavy rain']},
+  info:['Finse (Bergen railway) → Geiterygghytta → Aurlandsdalen Turisthytte (Østerbø) → Vassbygdi','Avoid the canyon during and after heavy rain'],
+  travel:{start:'Take the Bergen Line to Finse; there is no road access to the trailhead. From Oslo or Bergen, book a train that stops at Finse.',stages:'Walk Finse → Geiterygghytta → Østerbø → Vassbygdi. The hike is point-to-point, not a loop. A bus between Østerbø and Vassbygdi can reverse the hiking direction, but is seasonal.',finish:'From Vassbygdi, use the Skyss route 850 when it is operating, or book the Norway’s Best shuttle in advance. The DNT hut also lists seasonal services; do not assume there will be a bus after your hiking day.',links:[['Vy: trains to Finse','https://www.vy.no/en/train/finse'],['DNT Aurlandsdalen bus information','https://www.dnt.no/hytter/betjente/aurlandsdalen-turisthytte/busstider/'],['Norway’s Best shuttle booking','https://www.norwaysbest.com/no/flam/aktiviteter/buss-aurlandsdalen/'],['Skyss journey planner','https://reise.skyss.no/en']] }},
  {id:'hjo',g:'South: hut hikes',name:'Hjørundfjorden Rundt',days:'4–5 days',km:'loop',tent:true,col:'#0f7c9c',
   blurb:'The most fjord-heavy option, with the Sunnmøre Alps rising straight out of the water. Few huts, so bring a tent.',
   pts:[[62.320,6.350],[62.265,6.415],[62.205,6.480],[62.170,6.530],[62.120,6.600],[62.180,6.640],[62.240,6.640],[62.225,6.560],[62.290,6.470],[62.320,6.350]],
-  info:['Huts: Standalhytta, Tyssenaustet (an old boathouse), Patchellhytta (1920)','Some sections on roads; reached from Ålesund']},
+  info:['Huts: Standalhytta, Tyssenaustet (an old boathouse), Patchellhytta (1920)','Some sections on roads; reached from Ålesund'],
+  travel:{start:'From Ålesund, travel by bus toward Ørsta/Festøya and use the scheduled Fjord1 ferry serving Standal. Standalhytta is inland from the ferry landing: confirm the last-mile walk or arrange a local transfer before committing to this start.',stages:'Most sections are walked. The Fjord1 ferry links settlements on the fjord and may help with a planned crossing, but departures are limited and do not replace the trail between huts. The private Hjørundfjord passenger boat is quote-based, not a turn-up public bus.',finish:'The route returns toward the fjord settlements; use the scheduled ferry and bus connections back toward Ålesund only after checking the date and direction. Add an overnight buffer if the ferry timetable does not line up.',links:[['Fjord1 Standal–Trandal–Sæbø route','https://www.fjord1.no/eng/routes-and-timetables/moere-og-romsdal/standal-trandal-valderoeya-store-kalvoey'],['FRAM journey planner','https://frammr.no/reise/reiseplanlegger/'],['Hjørundfjord private passenger boat','https://www.hjorundfjordskyss.no/en']] }},
  {id:'lof',g:'Long',name:'Lofoten Long Crossing',days:'11–12 days',km:'~160 km',tent:true,col:'#d52b1e',
   blurb:'Ridges, white beaches and fishing villages from Å to Austvågøy. Unmarked in places.',
   pts:[[67.879,12.979],[67.893,13.030],[67.947,13.080],[67.932,13.089],[68.000,13.060],[68.064,13.030],[68.082,13.160],[68.088,13.232],[68.035,13.350],[68.128,13.440],[68.200,13.555],[68.147,13.611],[68.126,13.845],[68.220,13.980],[68.300,14.090],[68.235,14.300],[68.220,14.420],[68.234,14.568],[68.330,14.670]],
-  info:['Walk south → north and finish near Svolvær, closer to Narvik and Tromsø','~5,000–6,000 m of climbing; plan 1–2 weather days','Resupply in villages every few days; one ferry to book ahead','Munkebu hut reopened in 2026 after a closure; check for your year']},
+  info:['Walk south → north and finish near Svolvær, closer to Narvik and Tromsø','~5,000–6,000 m of climbing; plan 1–2 weather days','Resupply in villages every few days; one ferry to book ahead','Munkebu hut reopened in 2026 after a closure; check for your year'],
+  travel:{start:'From Bodø, take the passenger ferry to Moskenes, then the local bus toward Å or your first trailhead. The ferry is busy in summer; check the operator’s booking rules and allow time for delays.',stages:'This is a walking traverse, not a chain of public-transport stages. Reis Nordland buses run along the E10 corridor and can help you reach villages or leave the route, but many trailheads are away from bus stops; check each road walk before using a bus as a bailout.',finish:'Finish around Svolvær. Reis Nordland buses connect the Lofoten villages and continue toward Narvik; plan the onward bus or overnight rather than assuming it will line up with your last hiking day.',links:[['Torghatten Bodø–Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782'],['Reis Nordland Lofoten bus timetables','https://www.reisnordland.no/rutetabeller-buss-lofoten'],['Reis Nordland journey planner','https://reise.reisnordland.no/']] }},
  {id:'tbt',g:'Long',name:'Troms Border Trail (full)',days:'10 days',km:'~165 km',tent:true,col:'#8e1b5a',
   blurb:'Remote wilderness along the Swedish border, from Björkliden to Kilpisjärvi. Unstaffed huts with no food for sale: carry it all.',
   pts:[[68.405,18.680],[68.530,19.000],[68.580,19.350],[68.660,19.620],[68.750,19.780],[68.850,20.050],[68.970,20.170],[69.073,20.4950],[69.0597,20.5488],[69.045,20.795]],
-  info:['Not before mid-July (snow); the Vuomahytta–Dividalshytta section needs careful navigation','At least one person in your group must be a DNT member for Troms Turlag huts','ut.no warns that bridges over Iselva and Trollelva toward Rostadalen are damaged: check before you go']},
+  info:['Not before mid-July (snow); the Vuomahytta–Dividalshytta section needs careful navigation','At least one person in your group must be a DNT member for Troms Turlag huts','ut.no warns that bridges over Iselva and Trollelva toward Rostadalen are damaged: check before you go'],
+  travel:{start:'Take the Ofotbanen train from Narvik to Björkliden, Sweden. The scheduled SJ train is the practical one-way option; confirm that your chosen departure stops at Björkliden.',stages:'The route crosses remote border country. Walk between huts and carry all food; there is no dependable public transport between stages.',finish:'From Kilpisjärvi, the Tromsø–Rovaniemi bus serves the village in summer. The 2026 service ran 12 June–20 September; check the operator for 2027 dates and book a seat before starting the hike.',links:[['Visit Narvik: regional trains','https://www.visitnarvik.com/en/plan-your-trip/travel-around-narvik/train'],['SJ train schedules','https://www.sj.se/en'],['Best Arctic summer bus via Kilpisjärvi','https://bestarctic.com/the-arctic-route/arctic-summer-routes-explore-the-arctic/bus-between-tromso-and-rovaniemi-summer/']] }},
  {id:'dro',g:'Rest week',name:'Dronningruta (Queen\'s Route)',days:'1 day',km:'12–15 km',tent:false,col:'#e08a00',
   blurb:'Coast and summit loop between the fishing villages of Nyksund and Stø in Vesterålen, past the white Skipssanden beach.',
   pts:[[69.017,15.030],[69.013,15.070],[69.020,15.115],[69.028,15.085],[69.025,15.050],[69.017,15.030]],
-  info:['Take the mountain path toward Stø and the shoreline back','Stay a night in Nyksund']},
+  info:['Take the mountain path toward Stø and the shoreline back','Stay a night in Nyksund'],
+  travel:{start:'The most practical transit approach is Reis Nordland bus 862 from Sortland to Stø. The popular car-free version is a two-day crossing: hike Stø to Nyksund, stay overnight, then return along the shore to Stø for the bus back.',stages:'There is no bus across the hike. Walking Stø–Nyksund and the shoreline return is the stage connection; do not plan the return bus from Nyksund unless you have arranged a separate transfer.',finish:'Return to Stø and take route 862 toward Sortland. This is a limited regional service, so check the operating day and last departure before setting out.',links:[['Reis Nordland: Dronningruta by bus','https://www.reisnordland.no/reisetips-dronningruta'],['Reis Nordland Vesterålen bus timetables','https://www.reisnordland.no/rutetabeller-buss-vesterlen'],['Reis Nordland journey planner','https://reise.reisnordland.no/']] }},
  {id:'tre',g:'North: short finale',name:'Treriksrøysa via Gappo & Golda',days:'3–4 days',km:'~35 km',tent:true,col:'#c2185b',
   blurb:'A taste of the Troms Border Trail without the food problem: remote tundra and lakes to the three-country cairn.',
   pts:[[69.150,20.180],[69.110,20.400],[69.073,20.4950],[69.0597,20.5488],[69.045,20.795]],
-  info:['Rognli (Signaldalen) → Gappohytta (11 km) → Goldahytta → Treriksrøysa → Kilpisjärvi (Finland)','In summer a boat across Kilpisjärvi shortens the last stretch','DNT key needed: at least one member in the group']},
+  info:['Rognli (Signaldalen) → Gappohytta (11 km) → Goldahytta → Treriksrøysa → Kilpisjärvi (Finland)','In summer a boat across Kilpisjärvi shortens the last stretch','DNT key needed: at least one member in the group'],
+  travel:{start:'From Tromsø, take a regional bus toward Hatteng, then check Svipper route 462 into Signaldalen. Confirm that a bus serves Rognli on your date and how far the stop is from the trail start; otherwise pre-book a taxi from Hatteng.',stages:'Walk Rognli → Gappohytta → Goldahytta → the cairn. There is no scheduled transport between these huts.',finish:'From Treriksrøysa, walk to Kilpisjärvi or use the seasonal Malla boat across the lake if it is operating. Continue to Tromsø by the summer bus via Kilpisjärvi; reserve it in advance.',links:[['Svipper bus timetables (search route 462)','https://svipper.no/menu/travel/timetables-and-maps/bus-routes/'],['Signaldalen hut access','https://signaldalen.no/gappohyttene/'],['Malla boat to the Three-Country Cairn','https://www.mallalaiva.com/'],['Best Arctic summer bus','https://bestarctic.com/the-arctic-route/arctic-summer-routes-explore-the-arctic/bus-between-tromso-and-rovaniemi-summer/']] }},
  {id:'nar',g:'North: short finale',name:'Mountains of Narvik loop',days:'5 days',km:'~77 km',tent:true,col:'#4a63c9',
   blurb:'Loop from Katterat railway station around Storsteinsfjellet (1,893 m). Unstaffed DNT huts and plenty of wild camping.',
   pts:[[68.400,17.860],[68.350,17.950],[68.280,17.980],[68.240,17.850],[68.330,17.750],[68.400,17.860]],
-  info:['Train from Narvik on the Ofotbanen line','Best from mid-July']},
+  info:['Train from Narvik on the Ofotbanen line','Best from mid-July'],
+  travel:{start:'Take the Ofotbanen train from Narvik to Katterat. Katterat has no road access; check the one-way SJ/Ofotbanen timetable carefully, as not every departure is useful for a hiking start.',stages:'This is a walking loop from Katterat. All hut and trail connections are on foot; do not expect bus or road access in the mountains.',finish:'Return to Katterat station and take a scheduled train back to Narvik. Keep a buffer for the limited train pattern and any service changes.',links:[['Bane NOR: Katterat station','https://www.banenor.no/en/traffic-and-travel/railway-stations/-k-/katterat/'],['Visit Narvik: train information','https://www.visitnarvik.com/en/plan-your-trip/travel-around-narvik/train'],['SJ train schedules','https://www.sj.se/en']] }},
  {id:'ofo',g:'North: short finale',name:'Mountains of Ofotfjorden',days:'4 days',km:'~47 km',tent:true,col:'#7a6a55',
   blurb:'Riksgränsen station to Lapphaugen, with a hut at Slottet. Expect a wet, tough stretch through Stormyra.',
   pts:[[68.425,18.127],[68.500,18.060],[68.550,18.000],[68.620,17.950],[68.665,17.860]],
-  info:['Few facilities; train to Riksgränsen from Narvik']}
+  info:['Few facilities; train to Riksgränsen from Narvik'],
+  travel:{start:'Take the Ofotbanen/SJ train from Narvik to Riksgränsen, Sweden. Check the station stop and one-way timetable before booking.',stages:'The route from Riksgränsen to Lapphaugen is a point-to-point hike; walk the full route. There is no transit between the hut and trail stages.',finish:'Lapphaugen is away from the railway. A regional bus may serve the E6 corridor, but confirm a stop near your exact finish and its operating day in the live planner; otherwise arrange pickup with your accommodation or a taxi before you hike.',links:[['Visit Narvik: train information','https://www.visitnarvik.com/en/plan-your-trip/travel-around-narvik/train'],['Svipper bus timetables','https://svipper.no/menu/travel/timetables-and-maps/bus-routes/'],['Entur journey planner','https://entur.no/']] }}
 ];
 const RM = Object.fromEntries(R.map(r=>[r.id,r]));
 
@@ -242,7 +260,7 @@ const HUT_ALSO = {Goldahytta:['tbt']};
 // Plans: routes, colour strip, itinerary rows [days, title, note, sleep, type]
 // type: t=travel, h=hut hike, x=tent hike, r=rest
 const PLANS = [
- {id:'b1',code:'Option B',name:'Jotunheimen · Lofoten · Troms',sub:'Your favourite: short–long–short with a Troms finale. Huts in the south, tent in the north.',fav:true,
+ {id:'b1',code:'Option B',name:'Ridgeway',sub:'Your favourite: short–long–short with a Troms finale. Huts in the south, tent in the north.',fav:true,
   routes:['omv','lof','dro','tre'],
   it:[
   ['1','Arrive in Oslo','Buy DNT membership and key. Leave camp gear in luggage storage or post it to Bodø.','Oslo','t'],
@@ -264,7 +282,7 @@ const PLANS = [
   ['31','Buffer / day hike','Spare day for weather, or explore around Goldajávri.','Goldahytta','r'],
   ['32','Treriksrøysa → Kilpisjärvi','Three-country cairn, then walk or take the boat to Finland.','Kilpisjärvi','x'],
   ['33–34','Kilpisjärvi → Tromsø','Recover; fly home from Tromsø.','Tromsø','t']]},
- {id:'b2',code:'Option B+',name:'Trollheimen · Lofoten · Troms',sub:'Historic huts and valleys on the way north, then Lofoten and the Troms finale.',
+ {id:'b2',code:'Option B+',name:'Homestead',sub:'Historic huts and valleys on the way north, then Lofoten and the Troms finale.',
   routes:['tri','inn','lof','dro','tre'],
   it:[
   ['1','Oslo → train to Oppdal','Buy DNT key; walk or taxi in to the first hut.','Gjevilvasshytta','t'],
@@ -283,7 +301,7 @@ const PLANS = [
   ['30','Narvik → Signaldalen','','Tent','t'],
   ['31–34','Treriksrøysa via Gappo & Golda','Rognli → Gappohytta → Goldahytta → cairn → Kilpisjärvi, with a buffer day.','Huts / tent','x'],
   ['35–36','Kilpisjärvi → Tromsø','Fly home.','Tromsø','t']]},
- {id:'b3',code:'Option B · fjord',name:'Aurlandsdalen · Lofoten · Troms',sub:'Start from plateau to fjord, then the same northern half. The shortest plan.',
+ {id:'b3',code:'Option B · fjord',name:'Fjordfall',sub:'Start from plateau to fjord, then the same northern half. The shortest plan.',
   routes:['aur','lof','dro','tre'],
   it:[
   ['1','Oslo → train to Finse','Bergen railway onto the high plateau.','Finse','t'],
@@ -298,7 +316,7 @@ const PLANS = [
   ['26–27','Narvik → Signaldalen','','Narvik / tent','t'],
   ['28–31','Treriksrøysa via Gappo & Golda','With a buffer day.','Huts / tent','x'],
   ['32–33','Kilpisjärvi → Tromsø','Fly home.','Tromsø','t']]},
- {id:'b4',code:'Option B · wild',name:'Hjørundfjord · Lofoten · Narvik',sub:'Fjords and alpine peaks with a tent throughout; no bus to Finland at the end.',
+ {id:'b4',code:'Option B · wild',name:'Saltwind',sub:'Fjords and alpine peaks with a tent throughout; no bus to Finland at the end.',
   routes:['hjo','lof','dro','nar'],
   it:[
   ['1','Fly to Ålesund','Buy gas; bus toward the trailhead.','Ålesund','t'],
@@ -312,7 +330,7 @@ const PLANS = [
   ['27','Bus to Narvik','','Narvik','t'],
   ['28–32','Mountains of Narvik loop','From Katterat station around Storsteinsfjellet.','Huts / tent','x'],
   ['33','Narvik → home','Fly from Evenes or Narvik.','—','t']]},
- {id:'a',code:'Option A',name:'Lofoten + full Troms Border Trail',sub:'Two long hikes with a rest week between, all in the north. The most demanding plan.',
+ {id:'a',code:'Option A',name:'Frontier',sub:'Two long hikes with a rest week between, all in the north. The most demanding plan.',
   routes:['lof','dro','tbt'],
   it:[
   ['1–2','Fly to Bodø, ferry to Moskenes','','Å / Sørvågen','t'],
@@ -425,7 +443,8 @@ function renderSide(){
     if(grp!==g0){sh+=`<div class="grp">${esc(grp)}</div>`;g0=grp}
     const off=active.size&&!active.has(r.id)?' off':'';
     sh+=`<div class="item${off}" tabindex="0" role="button" data-id="${r.id}"><span class="sw" style="background:${r.col}"></span><div><h3>${esc(r.name)}</h3><small>${esc(r.days)} · ${esc(r.km)}</small></div><span class="tag${r.tent?' t':''}">${r.tent?'tent':'huts'}</span></div>
-    <div class="detail" data-id="${r.id}" hidden><div>${esc(r.blurb)}</div><ul>${r.info.map(i=>`<li${/damaged|warn/i.test(i)?' class="warn"':''}>${esc(i)}</li>`).join('')}</ul></div>`;
+    <div class="detail" data-id="${r.id}" hidden><div>${esc(r.blurb)}</div><ul>${r.info.map(i=>`<li${/damaged|warn/i.test(i)?' class="warn"':''}>${esc(i)}</li>`).join('')}</ul>
+    <div class="travel"><h4>Car-free connections</h4><p><b>To the trail:</b> ${esc(r.travel.start)}</p><p><b>Between stages:</b> ${esc(r.travel.stages)}</p><p><b>From the finish:</b> ${esc(r.travel.finish)}</p><div class="travel-links">${r.travel.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></div></div>`;
   }
   const side=document.getElementById('side');side.innerHTML=sh;
   side.querySelectorAll('.item').forEach(i=>{i.onclick=()=>selectRoute(i.dataset.id);i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRoute(i.dataset.id)}}});
@@ -436,6 +455,40 @@ function sleepCell(s){
   const i=hutIdx(s);
   if(i>=0&&HUTS[i][4])return `<a href="${UT(HUTS[i][4])}" target="_blank" rel="noopener">${esc(s)}</a>`;
   return s==='Tent'?`<span class="k-tent">Tent</span>`:esc(s);
+}
+function itineraryLinks(row){
+  if(row[4]!=='t')return '';
+  const text=(row[1]+' '+row[2]).toLowerCase(),links=[['Entur trip planner','https://entur.no/']];
+  const add=(label,url)=>links.push([label,url]);
+  if(/gjendesheim|valdres|otta/.test(text))add('Valdresekspressen','https://www.nor-way.no/en/routes/line-nw150/');
+  if(/oppdal/.test(text))add('SJ trains','https://www.sj.no/en/train-schedules/');
+  if(/finse|bergen line|bergen railway/.test(text))add('Vy trains to Finse','https://www.vy.no/en/train/finse');
+  if(/aurlandsdalen|vassbygdi|\u00f8sterb\u00f8|fl\u00e5m/.test(text)){
+    add('DNT Aurlandsdalen buses','https://www.dnt.no/hytter/betjente/aurlandsdalen-turisthytte/busstider/');
+    add('Norway\u2019s Best shuttle','https://www.norwaysbest.com/no/flam/aktiviteter/buss-aurlandsdalen/');
+  }
+  if(/bod\u00f8|moskenes|lofoten|svolv\u00e6r/.test(text)){
+    add('Bod\u00f8\u2013Moskenes ferry','https://www.torghatten.no/en/our-routes/18-782');
+    add('Reis Nordland buses','https://www.reisnordland.no/rutetabeller-buss-lofoten');
+  }
+  if(/narvik/.test(text))add('Reis Nordland trip planner','https://reise.reisnordland.no/');
+  if(/signaldalen|rognli|skibotn/.test(text))add('Svipper buses','https://svipper.no/menu/travel/timetables-and-maps/bus-routes/');
+  if(/kilpisj|troms\u00f8/.test(text))add('Summer bus via Kilpisj\u00e4rvi','https://bestarctic.com/the-arctic-route/arctic-summer-routes-explore-the-arctic/bus-between-tromso-and-rovaniemi-summer/');
+  if(/bj\u00f6rkliden|katterat|ofotbanen|riksgr\u00e4nsen/.test(text)){
+    add('Ofotbanen and regional trains','https://www.visitnarvik.com/en/plan-your-trip/travel-around-narvik/train');
+    add('SJ train schedules','https://www.sj.se/en');
+  }
+  if(/\u00e5lesund|standal|\u00f8rsta|\u00f8ye/.test(text)){
+    add('FRAM regional transport','https://frammr.no/reise/reiseplanlegger/');
+    add('Fjord1 Hjørundfjord ferry','https://www.fjord1.no/eng/routes-and-timetables/moere-og-romsdal/standal-trandal-valderoeya-store-kalvoey');
+  }
+  if(/nerdal|innerdalen|trondheim/.test(text))add('FRAM regional transport','https://frammr.no/reise/reiseplanlegger/');
+  if(/gjende|memurubu/.test(text))add('Gjende boat','https://www.gjende.no/en/');
+  if(/sogndal|\u00f8vre \u00e5rdal|hjelle|vettisfossen/.test(text)){
+    add('\u00c5rdal summer bus','https://www.visitardal.no/transportation/the-mountain-bus-summer-route');
+    add('Skyss journey planner','https://reise.skyss.no/en');
+  }
+  return `<span class="sources">${links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</span>`;
 }
 function renderItin(){
   const el=document.getElementById('itin');
@@ -455,7 +508,7 @@ function renderItin(){
   <div class="facts"><span>${tot} days</span>${Object.entries(TYPE).map(([k,v])=>seg[k]?`<span><i class="pill" style="background:${v[1]}"></i>${v[0]}: ${seg[k]}</span>`:'').join('')}</div></div>
   <div class="bar" aria-hidden="true">${p.it.map(r=>`<span style="flex:${span(r[0])};background:${TYPE[r[4]][1]}" title="${esc(r[1])}"></span>`).join('')}</div>
   <table class="stack"><thead><tr><th>Day</th><th>Plan</th><th>Type</th><th>Sleep</th></tr></thead><tbody>
-  ${p.it.map(r=>`<tr><td class="d">${esc(r[0])}</td><td class="t"><b>${esc(r[1])}</b>${r[2]?`<span>${esc(r[2])}</span>`:''}</td><td class="s"><i class="pill" style="background:${TYPE[r[4]][1]}"></i>${TYPE[r[4]][0]}</td><td class="s">${sleepCell(r[3])}</td></tr>`).join('')}
+  ${p.it.map(r=>`<tr><td class="d">${esc(r[0])}</td><td class="t"><b>${esc(r[1])}</b>${r[2]?`<span>${esc(r[2])}</span>`:''}${itineraryLinks(r)}</td><td class="s"><i class="pill" style="background:${TYPE[r[4]][1]}"></i>${TYPE[r[4]][0]}</td><td class="s">${sleepCell(r[3])}</td></tr>`).join('')}
   </tbody></table>
   <p class="note">With all of July and August you have spare days: use them as weather buffers, a second rest stop (Senja is on the way to Troms), or a slower Lofoten.</p>`;
 }
